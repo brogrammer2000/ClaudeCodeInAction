@@ -40,6 +40,18 @@ This is an AI-powered React component generator. Users chat with Claude, which g
 - [src/app/main-content.tsx](src/app/main-content.tsx) — root layout: resizable chat | preview/code panels; wraps both providers
 - [src/lib/auth.ts](src/lib/auth.ts) — JWT sessions via `jose`, stored in httpOnly cookies; `JWT_SECRET` env var (defaults to dev key)
 - [src/lib/anon-work-tracker.ts](src/lib/anon-work-tracker.ts) — sessionStorage tracks anonymous work so it can be claimed on sign-up
+- [src/lib/tools/str-replace.ts](src/lib/tools/str-replace.ts) — builds the `str_replace_editor` tool (view/create/str_replace/insert) bound to a VFS instance
+- [src/lib/tools/file-manager.ts](src/lib/tools/file-manager.ts) — builds the `file_manager` tool (rename/delete) bound to a VFS instance
+- [src/lib/prompts/generation.tsx](src/lib/prompts/generation.tsx) — system prompt sent to Claude; defines VFS conventions for generated code
+
+### VFS conventions for generated components
+
+These rules are enforced via the system prompt and matter when modifying the AI prompt or the preview pipeline:
+
+- Every project must have a `/App.jsx` root file with a default export — this is the iframe entry point
+- Non-library imports use the `@/` alias (e.g. `@/components/Button`); React and npm packages use bare specifiers
+- Styling must use Tailwind CSS classes; no inline styles or CSS files
+- No HTML files — the VFS only processes JSX/TSX
 
 ### Data persistence
 
